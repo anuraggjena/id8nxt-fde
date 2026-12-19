@@ -1,0 +1,921 @@
+{
+  "timestamp": "2026-12-11T16:40:00+05:30",
+  "countsByQueue": {
+    "ESCALATE_URGENT": 4,
+    "DRAFT_READY": 8,
+    "ROUTE_HUMAN_ACTION": 10,
+    "NON_CUSTOMER_IGNORE": 2
+  },
+  "countsByPriority": {
+    "P0": 3,
+    "P1": 3,
+    "P2": 9,
+    "P3": 9
+  },
+  "piiRedactionCount": 2,
+  "futureAutoSendCandidatePercentage": 25,
+  "results": [
+    {
+      "messageId": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "sanitizedBody": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "pii": {
+        "redactedText": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40112",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 3,
+      "relatedMessageIds": [
+        "m07",
+        "m15"
+      ],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P2",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "SAME_DAY_PRE_SLOT",
+      "riskFlags": [
+        "STALE_SNAPSHOT_RISK"
+      ],
+      "reasons": [
+        "Today's schedule may have changed since the export.",
+        "The scheduled visit window has not started yet."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "As of our 7:00 AM schedule, your Split AC (SR-40112) service visit is scheduled for 11 December 2026, 10:00-13:00 IST.",
+      "internalNote": "Verify the same-day slot with dispatch before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "sanitizedBody": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "pii": {
+        "redactedText": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": "KH-77821",
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P2",
+      "actionOwner": "Refunds / OMS",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "MISSING_SYSTEM_OMS"
+      ],
+      "reasons": [
+        "Order and refund records require a live OMS lookup."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Check order, return and refund records in the OMS before replying.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "sanitizedBody": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [PHONE_REDACTED].",
+      "pii": {
+        "redactedText": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [PHONE_REDACTED].",
+        "detections": [
+          "phone"
+        ],
+        "redactedCount": 1
+      },
+      "ticketId": "SR-39877",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ESCALATE_URGENT",
+      "priority": "P0",
+      "actionOwner": "Service Manager",
+      "ticketSnapshot": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "CLOSED_TICKET",
+      "riskFlags": [
+        "LEGAL_OR_ESCALATION_THREAT",
+        "PII_DETECTED"
+      ],
+      "reasons": [
+        "Legal escalation or repeated repair failure requires manager review.",
+        "Personal identifiers were redacted before triage.",
+        "Review the closure history. Do not reply \"your ticket is closed.\""
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "I am sorry for your experience. We take your concerns seriously and would like our service manager to review the visit with you.",
+      "internalNote": "Human review required. Review prior repair attempts and escalate the complaint to the Service Manager. Check closure history. Do not send a closure reply.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "sanitizedBody": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "pii": {
+        "redactedText": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40130",
+      "language": "hinglish",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P1",
+      "actionOwner": "Dispatch",
+      "ticketSnapshot": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "freshnessFlag": "NO_ETA_IN_SNAPSHOT",
+      "riskFlags": [],
+      "reasons": [
+        "A technician must be assigned before giving an ETA."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "Maaf kijiye, abhi technician assign nahi hua hai. Assignment ke baad hi visit ka time confirm ho payega.",
+      "internalNote": "Check assignment with dispatch before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "sanitizedBody": "Hi, could you share the status of SR-40087? Thanks.",
+      "pii": {
+        "redactedText": "Hi, could you share the status of SR-40087? Thanks.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40087",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [],
+      "reasons": [
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": true,
+      "draftReply": "Your Split AC (SR-40087) service visit is scheduled for 12 December 2026, 14:00-17:00 IST.",
+      "internalNote": "Review the scheduled visit details before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "sanitizedBody": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "pii": {
+        "redactedText": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "NON_CUSTOMER_IGNORE",
+      "priority": "P2",
+      "actionOwner": "Accounts Payable",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "NON_CUSTOMER_TRAFFIC"
+      ],
+      "reasons": [
+        "Vendor billing correspondence."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Forward to Accounts Payable without a customer reply.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "sanitizedBody": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "pii": {
+        "redactedText": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40112",
+      "language": "en",
+      "threadPosition": 2,
+      "threadSize": 3,
+      "relatedMessageIds": [
+        "m01",
+        "m15"
+      ],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P1",
+      "actionOwner": "Dispatch",
+      "ticketSnapshot": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "SAME_DAY_PRE_SLOT",
+      "riskFlags": [
+        "REPEAT_FOLLOW_UP",
+        "STALE_SNAPSHOT_RISK"
+      ],
+      "reasons": [
+        "Check prior replies on this ticket to avoid duplicate responses.",
+        "Today's schedule may have changed since the export.",
+        "Confirm the technician ETA proactively before the slot starts."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Check prior replies on this ticket to avoid duplicate responses. Today's schedule may have changed since the export. Confirm the technician ETA proactively before the slot starts.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "sanitizedBody": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [AADHAAR_REDACTED]. Ticket SR-40141. Invoice also attached.",
+      "pii": {
+        "redactedText": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [AADHAAR_REDACTED]. Ticket SR-40141. Invoice also attached.",
+        "detections": [
+          "aadhaar"
+        ],
+        "redactedCount": 1
+      },
+      "ticketId": "SR-40141",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P2",
+      "actionOwner": "Warranty Desk",
+      "ticketSnapshot": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "freshnessFlag": "NO_ETA_IN_SNAPSHOT",
+      "riskFlags": [
+        "PII_DETECTED"
+      ],
+      "reasons": [
+        "Personal identifiers were redacted before triage.",
+        "Email attachments are not included in the JSON payload. Verify documents securely."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Check attachments in the original inbox securely. Do not request identity numbers by email.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "sanitizedBody": "Ticket SR-40155. Please confirm the date.",
+      "pii": {
+        "redactedText": "Ticket SR-40155. Please confirm the date.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40155",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [],
+      "reasons": [
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": true,
+      "draftReply": "Your Dishwasher (SR-40155) service visit is scheduled for 15 December 2026, 10:00-13:00 IST.",
+      "internalNote": "Review the scheduled visit details before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "sanitizedBody": "SR-40102 status please",
+      "pii": {
+        "redactedText": "SR-40102 status please",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40102",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P2",
+      "actionOwner": "Dispatch",
+      "ticketSnapshot": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "freshnessFlag": "NO_ETA_IN_SNAPSHOT",
+      "riskFlags": [],
+      "reasons": [
+        "Confirm part availability before giving an ETA."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "We are waiting for a part for your repair. We cannot confirm the next visit until we know when the part will be available.",
+      "internalNote": "Check the part ETA with dispatch before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "sanitizedBody": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "pii": {
+        "redactedText": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ESCALATE_URGENT",
+      "priority": "P0",
+      "actionOwner": "Safety & Senior Ops",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "SAFETY_HAZARD"
+      ],
+      "reasons": [
+        "Possible appliance hazard. Senior support must review immediately."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "Please do not use the appliance. If it is already unplugged, keep it unplugged. Your safety comes first. Our senior support team will arrange an urgent callback to discuss an inspection.",
+      "internalNote": "Urgent human review required. Alert senior safety support immediately and arrange the callback before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "sanitizedBody": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "pii": {
+        "redactedText": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40099",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 2,
+      "relatedMessageIds": [
+        "m22"
+      ],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [],
+      "reasons": [
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": true,
+      "draftReply": "Your Refrigerator (SR-40099) service visit is scheduled for 12 December 2026, 10:00-13:00 IST.",
+      "internalNote": "Review the scheduled visit details before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "sanitizedBody": "Please cancel SR-40126, I got it fixed locally.",
+      "pii": {
+        "redactedText": "Please cancel SR-40126, I got it fixed locally.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40126",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P2",
+      "actionOwner": "Dispatch",
+      "ticketSnapshot": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [
+        "STATE_MUTATION_REQUEST"
+      ],
+      "reasons": [
+        "Dispatch must update the live FSM before confirming any change."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "Thank you for your cancellation request. We will confirm the change once it has been verified in our service system.",
+      "internalNote": "Cancel in the live FSM first, verify the update, then send.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "sanitizedBody": "SR-4011 status please, booked on Monday.",
+      "pii": {
+        "redactedText": "SR-4011 status please, booked on Monday.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "MALFORMED_TICKET_ID"
+      ],
+      "reasons": [
+        "Incomplete service reference. Request the full number without guessing."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "Could you please confirm the full service ticket number, including all five digits after SR- (SR-XXXXX)?",
+      "internalNote": "Wait for the complete reference. Do not guess a match.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "sanitizedBody": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "pii": {
+        "redactedText": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40112",
+      "language": "en",
+      "threadPosition": 3,
+      "threadSize": 3,
+      "relatedMessageIds": [
+        "m01",
+        "m07"
+      ],
+      "orderId": null,
+      "queue": "ESCALATE_URGENT",
+      "priority": "P1",
+      "actionOwner": "Dispatch",
+      "ticketSnapshot": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "SAME_DAY_ACTIVE_OR_LATE_SLOT",
+      "riskFlags": [
+        "REPEAT_FOLLOW_UP",
+        "STALE_SNAPSHOT_RISK"
+      ],
+      "reasons": [
+        "Check prior replies on this ticket to avoid duplicate responses.",
+        "Today's schedule may have changed since the export.",
+        "At least three contacts about a same-day visit."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "I am sorry you have been waiting. We need to check with dispatch for an accurate update on your visit.",
+      "internalNote": "Human review required. Check live technician location and contact history with dispatch.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "sanitizedBody": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "pii": {
+        "redactedText": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "NON_CUSTOMER_IGNORE",
+      "priority": "P3",
+      "actionOwner": "Archive",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "NON_CUSTOMER_TRAFFIC"
+      ],
+      "reasons": [
+        "Unsolicited sales pitch."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Archive without replying.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "sanitizedBody": "My service SR-40144 - is it confirmed for tomorrow?",
+      "pii": {
+        "redactedText": "My service SR-40144 - is it confirmed for tomorrow?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40144",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [],
+      "reasons": [
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": true,
+      "draftReply": "Your Split AC (SR-40144) service visit is scheduled for 12 December 2026, 14:00-17:00 IST.",
+      "internalNote": "Review the scheduled visit details before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "sanitizedBody": "Returned the air fryer last week. When will I get my money back?",
+      "pii": {
+        "redactedText": "Returned the air fryer last week. When will I get my money back?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": "KH-77960",
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P2",
+      "actionOwner": "Refunds / OMS",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "MISSING_SYSTEM_OMS"
+      ],
+      "reasons": [
+        "Order and refund records require a live OMS lookup."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Check order, return and refund records in the OMS before replying.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "sanitizedBody": "Hi, SR-40118, any update?",
+      "pii": {
+        "redactedText": "Hi, SR-40118, any update?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40118",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [],
+      "reasons": [
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": true,
+      "draftReply": "Your Water purifier (SR-40118) service visit is scheduled for 13 December 2026, 10:00-13:00 IST.",
+      "internalNote": "Review the scheduled visit details before sending.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "sanitizedBody": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "pii": {
+        "redactedText": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40093",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ESCALATE_URGENT",
+      "priority": "P0",
+      "actionOwner": "Service Manager",
+      "ticketSnapshot": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "CLOSED_TICKET",
+      "riskFlags": [
+        "TECHNICIAN_MISCONDUCT"
+      ],
+      "reasons": [
+        "Investigate the reported conduct and any unofficial payment request.",
+        "Review the closure history. Do not reply \"your ticket is closed.\""
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "I am sorry for your experience. We take your concerns seriously and would like our service manager to review the visit with you.",
+      "internalNote": "Human review required. Identify the technician and check visit and payment records. Check closure history. Do not send a closure reply.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "sanitizedBody": "Ticket SR-40160, when is the visit?",
+      "pii": {
+        "redactedText": "Ticket SR-40160, when is the visit?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40160",
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P2",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": null,
+      "freshnessFlag": "POST_EXPORT_GAP",
+      "riskFlags": [
+        "STALE_SNAPSHOT_RISK"
+      ],
+      "reasons": [
+        "Likely created after the 7:00 AM snapshot. Check the live FSM before replying. Do not label the ticket invalid."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Look up the ticket in the live FSM before replying.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "sanitizedBody": "SR-40099 again. Is it tomorrow or not?",
+      "pii": {
+        "redactedText": "SR-40099 again. Is it tomorrow or not?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40099",
+      "language": "en",
+      "threadPosition": 2,
+      "threadSize": 2,
+      "relatedMessageIds": [
+        "m12"
+      ],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P2",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [
+        "REPEAT_FOLLOW_UP"
+      ],
+      "reasons": [
+        "Check prior replies on this ticket to avoid duplicate responses.",
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": "Sorry for the delayed reply. Your Refrigerator (SR-40099) service visit is scheduled for 12 December 2026, 10:00-13:00 IST.",
+      "internalNote": "Check prior replies before sending a duplicate schedule.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "sanitizedBody": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "pii": {
+        "redactedText": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": null,
+      "language": "en",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "ROUTE_HUMAN_ACTION",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": null,
+      "freshnessFlag": "NOT_APPLICABLE",
+      "riskFlags": [
+        "MISSING_SOP_OR_KB"
+      ],
+      "reasons": [
+        "Verify the booking procedure and fees against an approved source."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": false,
+      "draftReply": null,
+      "internalNote": "Verify the booking procedure and fees against an approved source.",
+      "mode": "deterministic"
+    },
+    {
+      "messageId": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "sanitizedBody": "sr 40133 kab hoga please batao",
+      "pii": {
+        "redactedText": "sr 40133 kab hoga please batao",
+        "detections": [],
+        "redactedCount": 0
+      },
+      "ticketId": "SR-40133",
+      "language": "hinglish",
+      "threadPosition": 1,
+      "threadSize": 1,
+      "relatedMessageIds": [],
+      "orderId": null,
+      "queue": "DRAFT_READY",
+      "priority": "P3",
+      "actionOwner": "Support Agent",
+      "ticketSnapshot": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "freshnessFlag": "VALID_FUTURE_SLOT",
+      "riskFlags": [],
+      "reasons": [
+        "The snapshot contains a future visit date and time window."
+      ],
+      "autoSendEligible": false,
+      "futureAutoSendCandidate": true,
+      "draftReply": "Namaste! Aapke Microwave (SR-40133) ki service visit 14 December 2026 ko 14:00-17:00 IST ke liye scheduled hai.",
+      "internalNote": "Review the scheduled visit details before sending.",
+      "mode": "deterministic"
+    }
+  ]
+}
