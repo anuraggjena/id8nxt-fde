@@ -6,7 +6,7 @@ Kelvin’s three agents handle about 1,800 emails a week, but the morning ticket
 
 - [Client note](./CLIENT_NOTE.md)
 - Full 24-email audit · [Read the report](./output/triage-report.md) · [Inspect the JSON](./output/triage-results.json)
-- Live interactive console · [Add Vercel URL after deploy]
+- Live interactive console · [Open live console](https://kelvin-ops.vercel.app/)
 
 | Run | Follow the decision | Check the result | Next change |
 | --- | --- | --- | --- |
